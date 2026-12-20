@@ -98,18 +98,9 @@ Create the schema once:
 CREATE DATABASE jobportal;
 ```
 
-Update `JobportalBackend/src/main/resources/application.properties` if needed:
+In `JobPortalBackend`, copy `.env.example` to `.env` and fill in your database, mail and JWT settings. Git ignores `.env`.
 
-```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/jobportal?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
-spring.datasource.username=root
-spring.datasource.password=REMOVED
-spring.sql.init.mode=never   # change to always if you want demo seeds on every boot
-
-jwt.secret=REMOVED
-```
-
-> Recommend externalising DB, JWT, and mail secrets via environment variables before deploying publicly.
+To load the demo seeds on every boot, set `spring.sql.init.mode=always` in `src/main/resources/application.properties`.
 
 ### 4. Run the backend (port 9091)
 
@@ -202,7 +193,7 @@ https://drive.google.com/file/d/1JfbqqAZtrnqwE1LBq7AssZgPIHPCjWcx/view?usp=drive
 
 ## 📌 Production Notes
 
-- Move DB credentials, JWT secrets, and mail settings from `application.properties` into environment variables before deployment.
+- Supply database, JWT and mail settings as environment variables; never commit them.
 - Disable destructive seed scripts (`spring.sql.init.mode`) when using persistent databases.
 - Add Flyway/Liquibase migrations and end-to-end tests (Playwright/Cypress) for stronger DevOps maturity.
 
